@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Colours — space-separated RGB */
+    --c-ink: 13 27 42;
+    --c-ink-soft: 27 42 58;
+    --c-paper: 247 242 232;
+    --c-paper-2: 239 230 213;
+    --c-surface: 255 255 255;
+    --c-navy: 20 66 122;
+    --c-navy-l: 28 76 138;
+    --c-navy-d: 14 42 77;
+    --c-crimson: 193 18 31;
+    --c-crimson-d: 163 15 26;
+    --c-gold: 201 162 39;
+    --c-muted: 100 112 125;
+    --c-cream: 247 242 232;
+    --c-on-cream: 13 27 42;
+
+    /* Fonts */
+    --font-serif: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-ink antialiased;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgb(var(--c-gold) / 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgb(var(--c-navy) / 0.08), transparent 55%),
+      rgb(var(--c-paper));
+  }
+
+  ::selection {
+    @apply bg-crimson/15 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-crimson ring-offset-2 ring-offset-paper;
+  }
+
+  @layer utilities {
+    .animate-marquee {
+      animation: marquee 38s linear infinite;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
